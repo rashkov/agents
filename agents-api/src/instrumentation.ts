@@ -87,6 +87,15 @@ export const defaultSDK = new NodeSDK({
   instrumentations: defaultInstrumentations,
 });
 
+export function startOpenTelemetrySDK(): void {
+  try {
+    defaultSDK.start();
+  } catch (error) {
+    const msg = error instanceof Error ? error.message : String(error);
+    logger.warn({ error: msg }, 'Failed to start OpenTelemetry SDK');
+  }
+}
+
 export async function flushBatchProcessor(): Promise<void> {
   try {
     await defaultBatchProcessor.forceFlush();
